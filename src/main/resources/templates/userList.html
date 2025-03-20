@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시판</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="top-menu">
+    <a href="register.html">회원가입</a>
+    <a href="login.html">로그인</a>
+</div>
+<div class="container">
+    <header>
+        <h1>카페 사용자 조회</h1>
+    </header>
+    <main>
+        <div class="board">
+            <div class="board-header">
+                <span>번호</span>
+                <span>아이디</span>
+                <span>이메일</span>
+                <span>가입일</span>
+            </div>
+            <div class="board-item" th:each="user : ${users}">
+                <span th:text="${user.id}">1</span>
+                <span th:text="${user.email}">이메일</span>
+                <span th:text="${user.formattedCreatedAt}">2025-03-20</span>
+            </div>
+    </main>
+</body>
+</html>
